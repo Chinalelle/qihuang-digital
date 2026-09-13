@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="岐黄有智 · 数智空间科普文章：把大数据、人工智能、编程讲成中医学生能听懂的话。">
+<title>岐黄有智 · 科普文章 — 数智空间</title>
+<style>
+/* ==========================================================================
+   岐黄有智 · 文章页
+   沿用数智空间的北航蓝金配色（科技蓝 #01519A / 强调蓝 #005AFF / 辅助金 #D0B27E）
+   ========================================================================== */
+:root {
+  --blue:   #01519A;
+  --accent: #005AFF;
+  --bright: #0062F6;
+  --ink:    #00255D;
+  --gold:   #D0B27E;
+
+  --line:  rgba(0, 90, 255, .26);
+  --dim:   #9BB7E1;
+  --text:  #DCE8FA;
+  --head:  #EAF2FF;
+  --bg:    #061024;
+
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.75;
+  background:
+    radial-gradient(120% 55% at 78% 0%, rgba(0, 90, 255, .22), transparent 58%),
+    radial-gradient(90% 50% at 10% 100%, rgba(208, 178, 126, .07), transparent 60%),
+    linear-gradient(180deg, var(--ink) 0%, var(--bg) 38%, #04101F 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { width: min(1120px, 92vw); margin: 0 auto; }
+
+a { color: inherit; text-decoration: none; }
+
+/* ==========================================================================
+   顶部条
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(0, 37, 93, .90);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blue) 22%, var(--accent) 62%, transparent);
+}
+
+.topbar .wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 60px;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px;
+  font-size: 13.5px;
+  color: var(--head);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: color .3s, border-color .3s, background .3s;
+}
+.back:hover { color: #FFFFFF; border-color: var(--bright); background: rgba(0, 90, 255, .16); }
+
+.crumb {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 1.5px;
+  color: var(--dim);
+}
+.crumb b { color: var(--gold); font-weight: 400; }
+
+/* ==========================================================================
+   页面头
+   ========================================================================== */
+.page-head { padding: 76px 0 54px; border-bottom: 1px solid var(--line); }
+
+.kicker {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.page-head h1 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  letter-spacing: 10px;
+  text-indent: 10px;
+  line-height: 1.25;
+  color: var(--head);
+  text-shadow: 0 0 30px rgba(0, 90, 255, .45);
+}
+
+.page-head .lead {
+  max-width: 52ch;
+  margin-top: 20px;
+  font-size: 15px;
+  color: var(--dim);
+}
+
+.page-head .count {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 5px 15px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 1.5px;
+  color: #CFE4FF;
+  background: rgba(0, 90, 255, .16);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   主体：目录 + 文章
+   ========================================================================== */
+.layout {
+  display: grid;
+  grid-template-columns: 214px 1fr;
+  gap: 58px;
+  padding: 54px 0 104px;
+}
+
+/* ---- 目录 ---- */
+.toc { position: sticky; top: 92px; align-self: start; }
+
+.toc-title {
+  display: block;
+  margin-bottom: 16px;
+  padding-left: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.toc a {
+  display: block;
+  padding: 11px 0 11px 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--dim);
+  border-left: 2px solid rgba(0, 90, 255, .22);
+  transition: color .3s, border-color .3s, padding-left .3s;
+}
+.toc a:hover {
+  color: #FFFFFF;
+  border-left-color: var(--accent);
+  padding-left: 20px;
+}
+.toc a span {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--accent);
+}
+
+/* ---- 文章 ---- */
+.article {
+  padding: 44px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 88px;      /* 锚点跳转时留出顶部条高度 */
+}
+.article:first-child { border-top: none; padding-top: 0; }
+
+.art-tag {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 3px 12px;
+  font-size: 11.5px;
+  letter-spacing: 1px;
+  color: #F2D9A8;
+  background: rgba(208, 178, 126, .14);
+  border: 1px solid rgba(208, 178, 126, .42);
+  border-radius: 3px;
+}
+
+.article h2 {
+  font-family: var(--serif);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 400;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  color: var(--head);
+}
+
+.art-meta {
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 1px;
+  color: var(--dim);
+}
+
+.article p {
+  margin-top: 18px;
+  font-size: 15.5px;
+  line-height: 2.05;
+  color: var(--text);
+}
+
+.article h3 {
+  margin-top: 30px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--head);
+}
+.article h3::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 15px;
+  margin-right: 10px;
+  vertical-align: -2px;
+  background: linear-gradient(180deg, var(--gold), var(--accent));
+  border-radius: 2px;
+}
+
+.article ul {
+  margin-top: 14px;
+  padding-left: 0;
+  list-style: none;
+}
+.article li {
+  position: relative;
+  margin-top: 10px;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--text);
+}
+.article li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 12px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(0, 90, 255, .8);
+}
+
+.article strong { color: #FFFFFF; font-weight: 600; }
+
+/* 提示块 */
+.tip {
+  margin-top: 14px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #EBD9B4;
+  background: rgba(208, 178, 126, .10);
+  border-left: 3px solid rgba(208, 178, 126, .55);
+  border-radius: 0 8px 8px 0;
+}
+.tip b { color: var(--gold); font-weight: 600; }
+
+/* 文末收束 */
+.closing {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(0, 90, 255, .22);
+  font-family: var(--serif);
+  font-size: 15.5px;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+
+/* 回到顶部 */
+.to-top {
+  display: inline-block;
+  margin-top: 44px;
+  font-size: 13px;
+  color: var(--dim);
+  border-bottom: 1px solid transparent;
+  transition: color .3s, border-color .3s;
+}
+.to-top:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ==========================================================================
+   页脚
+   ========================================================================== */
+footer {
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--dim);
+}
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  align-items: center;
+  justify-content: space-between;
+}
+footer a:hover { color: var(--gold); }
+
+/* ==========================================================================
+   响应式
+   ========================================================================== */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 34px; padding: 40px 0 72px; }
+  .toc { position: static; padding-bottom: 26px; border-bottom: 1px dashed var(--line); }
+  .page-head { padding: 56px 0 40px; }
+  .article { padding: 34px 0; }
+}
+</style>
+</head>
+<body id="top">
+
+<!-- ============ 顶部条 ============ -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; 返回主页</a>
+    <span class="crumb">数智空间 / <b>岐黄有智</b></span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ 页面头 ============ -->
+  <section class="page-head">
+    <div class="wrap">
+      <span class="kicker">Qihuang Wisdom</span>
+      <h1>岐黄有智</h1>
+      <p class="lead">科普文章发布栏。把大数据、人工智能、编程讲成中医学生能听懂的话——一篇讲清一个概念。</p>
+      <span class="count">共 3 篇 · 持续更新</span>
+    </div>
+  </section>
+
+  <!-- ============ 目录 + 文章 ============ -->
+  <div class="wrap">
+    <div class="layout">
+
+      <aside class="toc">
+        <span class="toc-title">目录</span>
+        <a href="#a1"><span>01 · 概念拆解</span>什么是大模型？从一个煎药的例子说起</a>
+        <a href="#a2"><span>02 · 工具指南</span>AI 查文献：三个能立刻上手的用法</a>
+        <a href="#a3"><span>03 · 概念拆解</span>四诊信息能被量化吗？</a>
+      </aside>
+
+      <div class="articles">
+
+        <!-- ---------- 文章 1 ---------- -->
+        <article class="article" id="a1">
+          <span class="art-tag">概念拆解</span>
+          <h2>什么是大模型？从一个煎药的例子说起</h2>
+          <div class="art-meta">2026-09-12 · 阅读 128</div>
+
+          <p>「大模型」这个词听起来很玄，其实可以用一件中医学生都熟的事来理解：煎药。</p>
+
+          <p>你第一次煎药时，需要有人告诉你：解表药宜武火急煎，补益药宜文火慢煎；薄荷要后下，阿胶要烊化。这些规则从哪来？来自无数次实践——前人煎过成千上万锅药，把有效的做法沉淀成了经验。</p>
+
+          <p>大模型的<strong>训练</strong>，做的正是这件事：让它读海量文本（网页、书籍、论文），从中统计出「什么样的词后面通常跟什么样的词」。读得足够多，它就学到了语言的规律，就像煎过足够多的药，自然知道火候该怎么调。</p>
+
+          <p>而<strong>推理</strong>，就是你拿着一个新病人来问它。它没有背过这个病人的方子，但它见过太多相似的情形，于是能根据当下的症状组合，给出一个「看起来合理」的回答。</p>
+
+          <p>这里有个关键差别：它给的是<strong>概率上最像样的答案</strong>，不是<strong>经过验证的答案</strong>。就像一位只读过医书、没跟过诊的学徒——方子开得像模像样，但判断仍需你自己来下。</p>
+
+          <h3>记住三句话就够了</h3>
+          <ul>
+            <li>它的知识来自「读得多」，不是「想得深」</li>
+            <li>它擅长生成像样的文本，不擅长保证正确</li>
+            <li>它是很好用的助手，但不是可以交托判断的师父</li>
+          </ul>
+
+          <p class="closing">下一篇，我们把这份理解用到一个具体场景上：查文献。</p>
+        </article>
+
+        <!-- ---------- 文章 2 ---------- -->
+        <article class="article" id="a2">
+          <span class="art-tag">工具指南</span>
+          <h2>AI 查文献：三个能立刻上手的用法</h2>
+          <div class="art-meta">2026-09-05 · 阅读 96</div>
+
+          <p>中医学生读文献，最常卡在三个地方：不知道搜什么词、读得慢、读完记不住。下面三个用法，今天就能试。</p>
+
+          <h3>用法一：扩展关键词</h3>
+          <p>你输入「黄芪 免疫」，让它给出相关检索词，通常会得到「黄芪多糖 免疫调节」「Astragalus polysaccharide immune」这类结果。它给的不一定都对，但能帮你<strong>打开搜索面</strong>——尤其英文关键词，能省下不少翻词典的时间。</p>
+          <div class="tip"><b>提示：</b>把它给的词再拿去 PubMed / CNKI 搜一遍，用真实结果验证一下再采用。</div>
+
+          <h3>用法二：摘要速读</h3>
+          <p>把一篇英文摘要交给它，让它用中文说清三件事：研究对象、方法、结论。这能帮你快速判断「这篇要不要精读」，把时间花在真正重要的文献上。</p>
+          <div class="tip"><b>提示：</b>只用来<strong>筛</strong>，不用来<strong>引</strong>。凡是要写进作业的结论，必须回到原文核对——它转述时可能丢条件、改重点。</div>
+
+          <h3>用法三：搭综述骨架</h3>
+          <p>让它列出某个主题通常包含哪几个方面，你按这个框架去找文献、填内容。对第一次写综述的同学，这一步能省掉很多「不知道从哪下手」的时间。</p>
+          <div class="tip"><b>提示：</b>它给的是「常见结构」，不是「这个领域的真实研究现状」。框架可以用，内容必须自己填。</div>
+
+          <p class="closing">AI 能让查文献快一倍，但判断文献价值的那部分，仍然是你自己的活。</p>
+        </article>
+
+        <!-- ---------- 文章 3 ---------- -->
+        <article class="article" id="a3">
+          <span class="art-tag">概念拆解</span>
+          <h2>四诊信息能被量化吗？</h2>
+          <div class="art-meta">2026-08-21 · 阅读 74</div>
+
+          <p>望闻问切，四诊合参。但「脉细数」「舌淡红苔薄白」这样的描述，机器能读懂吗？</p>
+
+          <p>先给结论：<strong>能被部分量化，而量化的边界，恰好是中医的核心。</strong></p>
+
+          <h3>已经量化得不错的</h3>
+          <ul>
+            <li><strong>舌象</strong>：在标准光源下拍照，可提取舌色、苔色、裂纹、齿痕等特征，转成可比较的色值与形态参数</li>
+            <li><strong>脉象</strong>：压力传感器记录脉搏波形，能得到周期、幅度、上升支斜率等指标</li>
+            <li><strong>问诊</strong>：把「怕冷」「口干」这类描述转成量表，变成可统计的分数</li>
+          </ul>
+
+          <h3>难以量化的</h3>
+          <ul>
+            <li>「弦脉」的指下感觉，不只是波形参数，还包含医生的触诊经验</li>
+            <li>「证」是多个信息的综合判断，不是几个指标相加</li>
+            <li>同一个人，上午和下午的脉可能并不相同</li>
+          </ul>
+
+          <p>所以更实际的做法，不是「用机器替代四诊」，而是让机器做<strong>记录与辅助筛查</strong>——把数据存下来、把异常标出来、把变化画成趋势；让医生做<strong>判断</strong>。</p>
+
+          <p class="closing">量化不是要把中医变成数字，而是让那些原本稍纵即逝的观察，能被留下来、被对照、被讨论。</p>
+        </article>
+
+        <a class="to-top" href="#top">&uarr; 回到顶部</a>
+
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer>
+  <div class="wrap">
+    <span>© 2026 岐黄数智 · 北京中医药大学</span>
+    <span><a href="index.html">返回主页</a> · <a href="index.html#tech">数智空间</a> · 本页文章为示例内容</span>
+  </div>
+</footer>
+
+</body>
+</html>
