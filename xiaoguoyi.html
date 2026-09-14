@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="数智小国医 · 小国医计划实践案例辑录：事例简介、症状描述、处理方式、预后效果、总结。">
+<title>数智小国医 · 医案辑录 — 数智空间</title>
+<style>
+/* ==========================================================================
+   数智小国医 · 医案辑录
+   配色：北航蓝金（#01519A / #005AFF / #D0B27E）融入靛青（#1B3E63 / #0A1E3C）
+   中国风：宋体标题、册页角饰、金色印记、朱砂点缀
+   ========================================================================== */
+:root {
+  --blue:        #01519A;   /* 北航科技蓝 */
+  --accent:      #005AFF;
+  --bright:      #0062F6;
+  --indigo:      #1B3E63;   /* 靛青 */
+  --indigo-deep: #0A1E3C;   /* 靛青深 */
+  --indigo-ink:  #071528;
+  --gold:        #D0B27E;
+  --gold-light:  #F2D9A8;
+  --cinnabar:    #A33B2A;   /* 朱砂，仅作印色点缀 */
+
+  --line:  rgba(0, 90, 255, .24);
+  --gold-line: rgba(208, 178, 126, .38);
+  --dim:   #9BB7E1;
+  --text:  #D6E3F5;
+  --head:  #EAF2FF;
+
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.8;
+  background:
+    radial-gradient(110% 50% at 82% 0%, rgba(0, 90, 255, .20), transparent 58%),
+    radial-gradient(80% 45% at 8% 96%, rgba(208, 178, 126, .07), transparent 62%),
+    linear-gradient(180deg, var(--indigo) 0%, var(--indigo-deep) 42%, var(--indigo-ink) 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { width: min(1080px, 92vw); margin: 0 auto; }
+
+a { color: inherit; text-decoration: none; }
+
+/* ==========================================================================
+   顶部条
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(10, 30, 60, .92);
+  border-bottom: 1px solid var(--gold-line);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.topbar .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px;
+  font-size: 13.5px;
+  color: var(--head);
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  transition: color .3s, border-color .3s, background .3s;
+}
+.back:hover { color: #FFFFFF; border-color: var(--gold); background: rgba(208, 178, 126, .12); }
+
+.crumb { font-family: var(--mono); font-size: 11.5px; letter-spacing: 1.5px; color: var(--dim); }
+.crumb b { color: var(--gold); font-weight: 400; }
+
+/* ==========================================================================
+   页面头
+   ========================================================================== */
+.page-head {
+  position: relative;
+  padding: 78px 0 56px;
+  border-bottom: 1px solid var(--gold-line);
+  overflow: hidden;
+}
+
+/* 右侧淡金圆环，呼应中国风的「月」 */
+.page-head::after {
+  content: "";
+  position: absolute;
+  right: -90px;
+  top: 30px;
+  width: 240px;
+  height: 240px;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  opacity: .5;
+  pointer-events: none;
+}
+
+.head-row { display: flex; align-items: flex-start; gap: 28px; }
+
+/* 朱砂印记 */
+.seal {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1;
+  color: #F6E3C8;
+  background: linear-gradient(150deg, var(--cinnabar), #7E2A1D);
+  border: 2px solid rgba(246, 227, 200, .55);
+  border-radius: 8px;
+  box-shadow: 0 6px 22px rgba(163, 59, 42, .35);
+}
+
+.kicker {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.page-head h1 {
+  font-family: var(--serif);
+  font-size: clamp(30px, 4.6vw, 44px);
+  font-weight: 400;
+  letter-spacing: 9px;
+  text-indent: 9px;
+  line-height: 1.28;
+  color: var(--head);
+  text-shadow: 0 0 30px rgba(0, 90, 255, .4);
+}
+
+.page-head .lead {
+  max-width: 54ch;
+  margin-top: 18px;
+  font-size: 14.5px;
+  color: var(--dim);
+}
+
+/* 小国医计划要点 */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  margin-top: 30px;
+  background: var(--gold-line);
+  border: 1px solid var(--gold-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.facts div { padding: 16px 18px; background: rgba(7, 21, 40, .72); }
+.facts dt {
+  margin-bottom: 6px;
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+.facts dd { font-size: 13px; line-height: 1.75; color: var(--text); }
+
+.count {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 5px 15px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 1.5px;
+  color: var(--gold-light);
+  background: rgba(208, 178, 126, .10);
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   医案列表
+   ========================================================================== */
+.cases { padding: 56px 0 96px; display: grid; gap: 30px; }
+
+.case {
+  position: relative;
+  padding: 34px 34px 28px;
+  background: linear-gradient(180deg, rgba(27, 62, 99, .55), rgba(7, 21, 40, .75));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: border-color .35s, transform .35s cubic-bezier(.2, .7, .3, 1), box-shadow .35s;
+}
+.case:hover {
+  border-color: rgba(208, 178, 126, .55);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 44px rgba(0, 20, 50, .5);
+}
+
+/* 册页角饰 */
+.case::before,
+.case::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--gold-line);
+  pointer-events: none;
+}
+.case::before { top: 11px; left: 11px; border-right: none; border-bottom: none; border-radius: 4px 0 0 0; }
+.case::after { bottom: 11px; right: 11px; border-left: none; border-top: none; border-radius: 0 0 4px 0; }
+
+/* ---- 卡片头 ---- */
+.case-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--gold-line);
+}
+
+.case-no {
+  flex: none;
+  padding: 3px 12px;
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #F6E3C8;
+  background: rgba(163, 59, 42, .28);
+  border: 1px solid rgba(163, 59, 42, .6);
+  border-radius: 4px;
+}
+
+.case-head h2 {
+  flex: 1;
+  font-family: var(--serif);
+  font-size: clamp(19px, 2.4vw, 23px);
+  font-weight: 400;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  color: var(--head);
+}
+
+.case-date { flex: none; font-family: var(--mono); font-size: 11.5px; letter-spacing: 1px; color: var(--dim); }
+
+/* ---- 五段式正文 ---- */
+.case-body { padding-top: 8px; }
+
+.row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px dashed rgba(208, 178, 126, .22);
+}
+.row:last-child { border-bottom: none; }
+
+.row dt {
+  position: relative;
+  padding-left: 14px;
+  font-family: var(--serif);
+  font-size: 14px;
+  letter-spacing: 3px;
+  line-height: 1.9;
+  color: var(--gold);
+}
+.row dt::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 3px;
+  height: 15px;
+  background: linear-gradient(180deg, var(--gold), var(--accent));
+  border-radius: 2px;
+}
+
+.row dd { font-size: 14.5px; line-height: 1.95; color: var(--text); }
+
+/* 总结段稍作强调 */
+.row.summary dd {
+  padding: 14px 16px;
+  background: rgba(208, 178, 126, .08);
+  border-left: 3px solid rgba(208, 178, 126, .5);
+  border-radius: 0 8px 8px 0;
+  font-size: 14px;
+  color: #EBD9B4;
+}
+
+/* ---- 卡片脚 ---- */
+.case-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--dim);
+}
+.case-foot span::before { content: "· "; color: var(--gold); }
+
+/* ==========================================================================
+   页脚
+   ========================================================================== */
+footer {
+  padding: 40px 0 52px;
+  border-top: 1px solid var(--gold-line);
+  font-size: 12.5px;
+  color: var(--dim);
+}
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; justify-content: space-between; }
+footer a:hover { color: var(--gold); }
+footer .note { width: 100%; margin-top: 10px; font-size: 12px; color: rgba(155, 183, 225, .7); }
+
+/* ==========================================================================
+   响应式
+   ========================================================================== */
+@media (max-width: 760px) {
+  .page-head { padding: 54px 0 40px; }
+  .head-row { gap: 18px; }
+  .seal { width: 52px; height: 52px; font-size: 18px; }
+  .case { padding: 26px 20px 22px; }
+  .row { grid-template-columns: 1fr; gap: 8px; padding: 15px 0; }
+  .cases { padding: 36px 0 68px; gap: 22px; }
+  .page-head::after { display: none; }
+}
+</style>
+</head>
+<body id="top">
+
+<!-- ============ 顶部条 ============ -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; 返回主页</a>
+    <span class="crumb">数智空间 / <b>数智小国医</b></span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ 页面头 ============ -->
+  <section class="page-head">
+    <div class="wrap">
+      <div class="head-row">
+        <span class="seal" aria-hidden="true">医</span>
+        <div>
+          <span class="kicker">Little Doctor &middot; Case Records</span>
+          <h1>数智小国医</h1>
+          <p class="lead">记录「小国医计划」的实践案例。每一次手法讲解、每一次交流总结，都留在这里——症状怎么问、手上怎么做、后来怎么样了。</p>
+        </div>
+      </div>
+
+      <dl class="facts">
+        <div>
+          <dt>对象</dt>
+          <dd>岐黄学院大一、大二学生</dd>
+        </div>
+        <div>
+          <dt>目的</dt>
+          <dd>教授简单、基础、易操作的治疗手法，让低年级学生也能掌握一些临床能力</dd>
+        </div>
+        <div>
+          <dt>活动内容</dt>
+          <dd>中成药讲座、手法讲解；与其他高校或公司对接，参与社会实践</dd>
+        </div>
+        <div>
+          <dt>频次</dt>
+          <dd>至少每月 1 次（也可能一两周一次）交流总结，分享经验</dd>
+        </div>
+      </dl>
+
+      <span class="count">共 2 则医案 · 持续记录</span>
+    </div>
+  </section>
+
+  <!-- ============ 医案列表 ============ -->
+  <section class="cases wrap">
+
+    <!-- ---- 医案一 ---- -->
+    <article class="case">
+      <header class="case-head">
+        <span class="case-no">医案 · 一</span>
+        <h2>耳穴压豆改善考前失眠</h2>
+        <span class="case-date">2026-09-20</span>
+      </header>
+
+      <dl class="case-body">
+        <div class="row">
+          <dt>事例简介</dt>
+          <dd>同学 A，女，20 岁。期末考试前两周开始入睡困难，自述「躺下要一个多小时才能睡着」，白天精神差，前来询问有无简便的调理办法。</dd>
+        </div>
+        <div class="row">
+          <dt>症状描述</dt>
+          <dd>入睡困难伴多梦易醒，晨起仍觉疲乏；情绪偏紧张，纳食与二便正常。舌淡红、苔薄白。无其他明显不适，未服安眠类药物。</dd>
+        </div>
+        <div class="row">
+          <dt>处理方式</dt>
+          <dd>取耳穴神门、心、脾、皮质下，以王不留行籽贴压。每日自行按压 3 次、每次约 1 分钟，双耳交替，3 天更换一次。同时嘱其睡前一小时不看电子屏幕。</dd>
+        </div>
+        <div class="row">
+          <dt>预后效果</dt>
+          <dd>第 4 天自述入睡时间缩短到 20 分钟左右；1 周后睡眠基本恢复，考试结束后停用，未再反复。</dd>
+        </div>
+        <div class="row summary">
+          <dt>总结</dt>
+          <dd>耳穴压豆操作简单、无创、易上手，适合作为考前紧张性失眠的辅助调理。要注意：按压以局部酸胀为度，耳部皮肤破损或过敏者不宜；本案例是在指导老师带教下完成的，属于学习记录，不构成诊疗建议。</dd>
+        </div>
+      </dl>
+
+      <footer class="case-foot">
+        <span>带教：指导老师</span>
+        <span>记录：小国医计划成员</span>
+        <span>场景：暑期针灸实操训练</span>
+      </footer>
+    </article>
+
+    <!-- ---- 医案二 ---- -->
+    <article class="case">
+      <header class="case-head">
+        <span class="case-no">医案 · 二</span>
+        <h2>按揉缓解久坐后的颈肩僵硬</h2>
+        <span class="case-date">2026-09-13</span>
+      </header>
+
+      <dl class="case-body">
+        <div class="row">
+          <dt>事例简介</dt>
+          <dd>同学 B，男，19 岁。长时间伏案复习后颈肩僵硬酸痛，转头受限，晚自习时明显加重。</dd>
+        </div>
+        <div class="row">
+          <dt>症状描述</dt>
+          <dd>颈项部酸胀，肩井穴附近按压有明显酸痛点，肌肉触之偏紧；无上肢麻木、无头晕头痛、无外伤史。</dd>
+        </div>
+        <div class="row">
+          <dt>处理方式</dt>
+          <dd>按揉风池、肩井、天宗三穴，每穴 1—2 分钟，力度由轻到重，以酸胀能耐受为度；配合缓慢左右转头各 5 次。嘱其每伏案 1 小时起身活动一次。</dd>
+        </div>
+        <div class="row">
+          <dt>预后效果</dt>
+          <dd>当场酸胀感减轻、转头幅度改善；其后一周每日自行按揉并按时起身活动，症状基本消失。</dd>
+        </div>
+        <div class="row summary">
+          <dt>总结</dt>
+          <dd>这套手法轻缓、点位明确，同学之间可以互相操作，也适合自我保健。要点是力度宁轻勿重、避开颈前部。若出现上肢麻木、头晕、夜间痛醒等表现，应停止自行处理并及时就医。</dd>
+        </div>
+      </dl>
+
+      <footer class="case-foot">
+        <span>带教：指导老师</span>
+        <span>记录：小国医计划成员</span>
+        <span>场景：手法讲解与交流总结</span>
+      </footer>
+    </article>
+
+    <a class="back" href="#top" style="justify-self:start">&uarr; 回到顶部</a>
+
+  </section>
+
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer>
+  <div class="wrap">
+    <span>© 2026 岐黄数智 · 北京中医药大学</span>
+    <span><a href="index.html">返回主页</a> · <a href="index.html#tech">数智空间</a></span>
+    <p class="note">本页医案为示例内容，用于展示记录结构（事例简介 / 症状描述 / 处理方式 / 预后效果 / 总结）。真实案例请在实际带教完成后，经指导老师确认再行录入。</p>
+  </div>
+</footer>
+
+</body>
+</html>

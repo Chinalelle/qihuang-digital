@@ -1449,6 +1449,104 @@ footer .ph-line { background: rgba(251, 243, 233, .22); }
 @media (max-width: 860px) {
   .work-thumb { aspect-ratio: 16 / 10; }
 }
+/* ==========================================================================
+   04 数智小国医 · 左简介 + 右入口
+   靛青（#1B3E63 / #0A1E3C）融入北航蓝金，加中国风元素
+   ========================================================================== */
+.space-col.xgy {
+  grid-template-columns: 1fr auto;
+  gap: 46px;
+  align-items: center;
+  border-top-color: rgba(208, 178, 126, .30);
+}
+.space-col.xgy .col-num { color: var(--gold); }
+
+.xgy-intro { position: relative; padding-left: 22px; }
+.xgy-intro::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 3px;
+  height: 46px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--gold), var(--t-accent));
+}
+
+.xgy-facts { display: grid; gap: 10px; margin-top: 20px; }
+.xgy-facts div { display: grid; grid-template-columns: 46px 1fr; gap: 12px; }
+.xgy-facts dt {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+.xgy-facts dd { font-size: 13.5px; line-height: 1.75; color: var(--t-dim); }
+
+/* ---- 入口卡：朱砂印 + 靛青底 ---- */
+.xgy-gate {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 264px;
+  padding: 32px 24px 28px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(27, 62, 99, .58), rgba(7, 21, 40, .82));
+  border: 1px solid rgba(208, 178, 126, .34);
+  border-radius: 14px;
+  transition: transform .35s cubic-bezier(.2, .7, .3, 1), border-color .35s, box-shadow .35s;
+}
+.xgy-gate:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 18px 42px rgba(0, 20, 50, .58), 0 0 0 1px rgba(208, 178, 126, .28);
+}
+
+.xgy-seal {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  font-family: var(--serif);
+  font-size: 23px;
+  color: #F6E3C8;
+  background: linear-gradient(150deg, #A33B2A, #7E2A1D);
+  border: 2px solid rgba(246, 227, 200, .5);
+  border-radius: 7px;
+  box-shadow: 0 6px 20px rgba(163, 59, 42, .38);
+  transition: transform .4s cubic-bezier(.2, .7, .3, 1);
+}
+.xgy-gate:hover .xgy-seal { transform: scale(1.06) rotate(-2deg); }
+
+.xgy-gate h4 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: #EAF2FF;
+}
+.xgy-gate p { font-size: 12px; line-height: 1.7; color: var(--t-dim); }
+
+.xgy-enter {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--gold);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s;
+}
+.xgy-gate:hover .xgy-enter { border-color: var(--gold); }
+.xgy-enter i {
+  display: inline-block;
+  margin-left: 6px;
+  font-style: normal;
+  transition: transform .3s cubic-bezier(.2, .7, .3, 1);
+}
+.xgy-gate:hover .xgy-enter i { transform: translateX(5px); }
+
+@media (max-width: 860px) {
+  .space-col.xgy { grid-template-columns: 1fr; gap: 28px; }
+  .xgy-gate { width: 100%; }
+}
 </style>
 </head>
 <body>
@@ -1682,6 +1780,27 @@ footer .ph-line { background: rgba(251, 243, 233, .22); }
           </div>
           <span class="forum-cta">＋ 我要提问</span>
         </div>
+      </div>
+
+      <div class="space-col xgy">
+        <div class="xgy-intro">
+          <span class="col-num">04</span>
+          <h3>数智小国医</h3>
+          <span class="col-en">Little Doctor of Qihuang</span>
+          <p class="col-desc">记录「小国医计划」的实践案例。教低年级同学简单、基础、易操作的治疗手法，让学中医有成就感，也为后续学习攒下实践经验。</p>
+          <dl class="xgy-facts">
+            <div><dt>对象</dt><dd>岐黄学院大一、大二学生</dd></div>
+            <div><dt>目的</dt><dd>掌握一些临床能力，激发中医学习兴趣</dd></div>
+            <div><dt>内容</dt><dd>中成药讲座、手法讲解；与其他高校或公司对接参与社会实践；至少每月 1 次交流总结</dd></div>
+          </dl>
+        </div>
+
+        <a class="xgy-gate" href="xiaoguoyi.html" aria-label="进入数智小国医医案辑录">
+          <span class="xgy-seal" aria-hidden="true">医</span>
+          <h4>进入数智小国医</h4>
+          <p>事例简介 · 症状描述 · 处理方式 · 预后效果 · 总结</p>
+          <span class="xgy-enter">查看医案辑录<i>&rarr;</i></span>
+        </a>
       </div>
 
     </div>
