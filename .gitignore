@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+._*
+
+# 备份文件
+index.原版备份-*.html
+*.bak
+
+# 临时产物
+*.zip
+__pycache__/

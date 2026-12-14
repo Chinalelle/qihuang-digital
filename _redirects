@@ -1,0 +1,10 @@
+# ============================================================
+#  数智小国医已独立成站,旧页面重定向到新站
+#  新站:https://bucm-digital-xiaoguoyi.pages.dev
+# ============================================================
+
+# 带扩展名的旧地址
+/xiaoguoyi.html    https://bucm-digital-xiaoguoyi.pages.dev/    301
+
+# 不带扩展名的(Cloudflare Pages 的 clean URL 形式)
+/xiaoguoyi         https://bucm-digital-xiaoguoyi.pages.dev/    301

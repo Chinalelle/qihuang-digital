@@ -1,0 +1,15 @@
+# Cloudflare Pages 缓存与安全响应头
+# HTML 交给 CDN 长时间缓存（s-maxage），浏览器仍会校验，保证更新能及时生效
+/
+  Cache-Control: public, max-age=600, s-maxage=86400
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/*.html
+  Cache-Control: public, max-age=600, s-maxage=86400
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# 图片等静态资源内容不变，长期强缓存
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
