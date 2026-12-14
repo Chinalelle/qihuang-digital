@@ -6,7 +6,7 @@
 
 ### 方式一:成为协作者(长期参与)
 
-1. 开一个 **[申请参与](../../issues/new?template=join-request.md)** Issue
+1. 开一个 **[申请参与](/issues/new?template=join-request.md)** Issue
 2. 填写:姓名/年级、GitHub 用户名、想参与的方向、每周可投入时间
 3. **管理员审批通过后**,把你加入协作者名单
 4. 之后你可以直接推送分支、提交 Pull Request

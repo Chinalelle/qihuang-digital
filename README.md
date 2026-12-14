@@ -2,6 +2,9 @@
 
 北京中医药大学学生数智技术组织的官方网站。
 
+> **独立仓库**：2026-12 从 `Chinalelle/bucm-digital` 剥离，单独维护。
+> 线上：Cloudflare Pages `https://bucm-digital-web.pages.dev` + 腾讯云镜像 `http://49.233.170.170/`。
+
 ## 页面结构
 
 | 文件 | 说明 |
@@ -68,7 +71,28 @@ python3 -m http.server 8000
 
 ## 部署
 
-纯静态站点，可托管于 Cloudflare Pages / GitHub Pages / 任意静态托管服务，无需服务器。
+两个线上入口，**同一份静态文件**：
+
+| 入口 | 地址 | 怎么更新 |
+|---|---|---|
+| Cloudflare Pages | https://bucm-digital-web.pages.dev | push 本仓库 `main` 自动部署（`_headers` / `_redirects` 生效） |
+| 腾讯云镜像 | http://49.233.170.170/ | 手动打包上传到服务器 IIS（见下） |
+
+### 腾讯云镜像（北京轻量服务器 · Windows Server · IIS）
+
+纯 IP 访问（`49.233.170.170`），站点目录 `C:\inetpub\wwwroot\`。
+
+```bash
+cd ~/Desktop/"My Projects"/qihuang-digital
+tar czf /tmp/qihuang-site.tar.gz index.html articles.html xiaoguoyi.html assets
+scp /tmp/qihuang-site.tar.gz Administrator@49.233.170.170:C:/inetpub/wwwroot/
+ssh Administrator@49.233.170.170 "cd /d C:\\inetpub\\wwwroot && tar xzf qihuang-site.tar.gz && del qihuang-site.tar.gz"
+```
+
+- **为什么是纯 IP**：服务器在北京，未备案域名走 80 会被腾讯云拦，所以镜像地址用 IP。
+- 镜像上**没有 `_redirects`**（IIS 未装 URL Rewrite），`/xiaoguoyi` 会直接打开旧页面。
+- 这台服务器同时跑着 Tailscale DERP（443）和宝塔（8888），改 IIS 别动它们。
+- 更细的服务器操作见本机 `~/.dsh/skills/tencentcloud-ops/SKILL.md`。
 
 ## 版权
 
